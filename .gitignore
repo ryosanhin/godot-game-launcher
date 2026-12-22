@@ -30,3 +30,4 @@ addons/*
 third_party/**
 !third_party/**/
 !third_party/**/*.import
+!third_party/freegameui.net/**/*
