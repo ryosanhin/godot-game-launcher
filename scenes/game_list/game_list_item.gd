@@ -17,7 +17,7 @@ var _game_entry: GameEntry
 
 ## ボタンの標準入力を自身のSignalへ接続する。
 func _ready() -> void:
-	mouse_entered.connect(_request_selection)
+	mouse_entered.connect(grab_focus)
 	focus_entered.connect(_request_selection)
 	pressed.connect(_request_launch)
 	if (ResourceLoader.exists(PLAY_ICON_PATH)
@@ -51,7 +51,7 @@ func set_selected(selected: bool) -> void:
 	set_pressed_no_signal(selected)
 
 
-## ホバーまたはフォーカスで選択を要求する。
+## フォーカスの取得によって選択を要求する。
 func _request_selection() -> void:
 	selection_requested.emit(self)
 
@@ -62,3 +62,4 @@ func _request_launch() -> void:
 	# toggle_modeによる解除を防ぎ、選択状態の表示を維持する。
 	set_pressed_no_signal(true)
 	launch_requested.emit(_game_entry)
+

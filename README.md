@@ -67,6 +67,7 @@ version="0.0.1"
 ## 操作
 
 - 一覧のゲームにカーソルを重ねると、右側に画像・タイトル・版数・説明を表示する。
+- ホバーした項目へキーボードフォーカスも移動する。キーボードでのフォーカス移動でも詳細を更新し、表示領域外なら自動スクロールする。決定キーでフォーカス中のゲームを起動する。
 - 一覧の項目全体をクリックすると、その項目のゲームを起動する。
 - カーソルを項目から離しても選択を維持する。初期状態では先頭のゲームを選択する。
 - ゲーム起動後はランチャーを最小化し、ゲーム終了後に以前のウィンドウモードへ戻す。
@@ -113,3 +114,4 @@ UI、Windowsでの実ゲーム起動、最小化・復元、全画面、作業�
 - `third_party/freegameui.net/` directory are from [Free Game UI Assets](https://freegameui.net/), released under [CC0 1.0 Universal](https://freegameui.net/license/).
 
 再生アイコンは`third_party/freegameui.net/ic_media_play-in-ring_01.svg`を使用する。素材本体を含めず`.import`だけを管理する環境では、既存の素材管理方針に従ってローカルに補う。本体がない検証環境では再生記号を代替表示し、既存の`.import`は削除しない。
+

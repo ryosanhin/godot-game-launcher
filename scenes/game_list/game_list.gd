@@ -12,7 +12,7 @@ var _selected_item: GameListItem
 @onready var _items: VBoxContainer = $VBoxContainer
 
 
-## 一覧を作り直し、先頭を選択する。[br]
+## 一覧の生成とSignal接続を完了してから、先頭のフォーカスで選択する。[br]
 ## [param games]: 表示順に並んだゲーム一覧。
 func setup(games: Array[GameEntry]) -> void:
 	_selected_item = null
@@ -25,8 +25,8 @@ func setup(games: Array[GameEntry]) -> void:
 		item.setup(game)
 		item.selection_requested.connect(_select_item)
 		item.launch_requested.connect(_on_launch_requested)
-		if _selected_item == null:
-			_select_item(item)
+	if _items.get_child_count() > 0:
+		(_items.get_child(0) as GameListItem).grab_focus()
 
 
 ## 以前の強調を解除して選択変更を通知する。[br]
@@ -45,3 +45,4 @@ func _select_item(item: GameListItem) -> void:
 ## [param game]: クリックされた項目のゲーム。
 func _on_launch_requested(game: GameEntry) -> void:
 	launch_requested.emit(game)
+
