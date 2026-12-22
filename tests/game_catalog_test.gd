@@ -111,6 +111,9 @@ func _test_paths() -> void:
 		"../sibling/game.exe", "..\\sibling\\game.exe", "sub/../../escape.exe",
 		"../game-extra/game.exe", "res://game.exe", "user://game.exe",
 		"sub/.. /game.exe", "game.exe:stream", "sub./game.exe",
+		"sub /game.exe", "sub/<bad/game.exe", "sub/>bad/game.exe",
+		"sub/\"bad/game.exe", "sub/|bad/game.exe", "sub/?bad/game.exe",
+		"sub/*bad/game.exe", "sub/\u001f/game.exe", ".", "sub/..",
 	]
 	for key in ["executable_path", "icon_path", "preview_path"]:
 		for index in paths.size():

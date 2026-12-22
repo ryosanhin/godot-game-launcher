@@ -77,12 +77,23 @@ func _load_game(directory: String) -> GameEntry:
 ## [param directory]: ゲームディレクトリ。[br]
 ## [param relative]: 設定内の相対パス。不正な場合は空文字列を返す。
 func _resolve_path(directory: String, relative: String) -> String:
-	var normalized := relative.replace("\\", "/")
+	var path := relative.replace("\\", "/")
+	var normalized := _normalize_relative_path(path)
+	if normalized.is_empty():
+		return ""
+	if _contains_link(directory, path):
+		return ""
+	return directory.path_join(normalized).simplify_path()
+
+
+## 相対パスを検証し、階層を正規化する。不正な場合は空文字列を返す。[br]
+## [param path]: 区切り文字を/に統一した相対パス。
+func _normalize_relative_path(path: String) -> String:
 	# Windowsのドライブ相対パス、代替データストリーム、UNCも拒否する。
-	if normalized.is_absolute_path() or ":" in normalized or normalized.begins_with("/"):
+	if path.is_absolute_path() or ":" in path or path.begins_with("/"):
 		return ""
 	var parts: Array[String] = []
-	for part in normalized.split("/", false):
+	for part in path.split("/", false):
 		if part == ".":
 			continue
 		if part == "..":
@@ -90,25 +101,37 @@ func _resolve_path(directory: String, relative: String) -> String:
 				return ""
 			parts.pop_back()
 		else:
-			# Windowsで別名として解釈される末尾の空白・ピリオドを避ける。
-			if part.ends_with(" ") or part.ends_with("."):
+			if not _is_valid_path_component(part):
 				return ""
-			for index in part.length():
-				if part.unicode_at(index) < 32 or part[index] in '<>"|?*':
-					return ""
 			parts.append(part)
-	if parts.is_empty():
-		return ""
+	return "/".join(parts)
+
+
+## Windowsのファイル名・ディレクトリ名として許可する構成要素かを返す。[br]
+## [param component]: 階層の区切りや.と..を含まない構成要素。
+func _is_valid_path_component(component: String) -> bool:
+	# Windowsで別名として解釈される末尾の空白・ピリオドを避ける。
+	if component.ends_with(" ") or component.ends_with("."):
+		return false
+	for index in component.length():
+		if component.unicode_at(index) < 32 or component[index] in '<>"|?*':
+			return false
+	return true
+
+
+## 正規化で消える階層も含めて、経路上にリンクがあるかを返す。[br]
+## [param directory]: 基準となるゲームディレクトリ。[br]
+## [param path]: 検証済みで区切り文字のみ統一した、階層正規化前の相対パス。
+func _contains_link(directory: String, path: String) -> bool:
 	var resolved := directory.simplify_path()
-	# 正規化後だけでなく途中のリンク経由による外部参照も拒否する。
-	for part in normalized.split("/", false):
+	for part in path.split("/", false):
 		if part == ".":
 			continue
 		var parent := DirAccess.open(resolved)
 		if parent != null and parent.is_link(part):
-			return ""
+			return true
 		resolved = resolved.path_join(part).simplify_path()
-	return directory.path_join("/".join(parts)).simplify_path()
+	return false
 
 
 ## 除外理由を設定の所在とともに記録する。[br]
@@ -116,3 +139,4 @@ func _resolve_path(directory: String, relative: String) -> String:
 ## [param reason]: 除外理由。
 func _reject(directory: String, reason: String) -> void:
 	push_warning("ゲームを除外: %s: %s" % [directory, reason])
+
