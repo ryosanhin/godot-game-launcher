@@ -3,11 +3,11 @@ extends Button
 ## 一覧の1項目。起動対象は常に自身が保持するゲームとする。
 
 signal selection_requested(item: GameListItem)
-signal launch_requested(game: GameEntry)
+signal launch_requested(game_entry: GameEntry)
 
 const PLAY_ICON_PATH := "res://third_party/freegameui.net/ic_media_play-in-ring_01.svg"
 
-var _game: GameEntry
+var _game_entry: GameEntry
 
 @onready var _icon: TextureRect = $MarginContainer/HBoxContainer/GameIcon
 @onready var _title: Label = $MarginContainer/HBoxContainer/Title
@@ -29,7 +29,7 @@ func _ready() -> void:
 ## ゲーム情報と外部アイコンを設定する。[br]
 ## [param game]: この項目が表示・起動するゲーム。
 func setup(game: GameEntry) -> void:
-	_game = game
+	_game_entry = game
 	_title.text = game.get_title()
 	tooltip_text = game.get_title()
 	_icon.texture = null
@@ -42,7 +42,7 @@ func setup(game: GameEntry) -> void:
 
 ## この項目のゲームを返す。
 func get_game() -> GameEntry:
-	return _game
+	return _game_entry
 
 
 ## 選択中の視覚状態を更新する。[br]
@@ -61,4 +61,4 @@ func _request_launch() -> void:
 	selection_requested.emit(self)
 	# toggle_modeによる解除を防ぎ、選択状態の表示を維持する。
 	set_pressed_no_signal(true)
-	launch_requested.emit(_game)
+	launch_requested.emit(_game_entry)

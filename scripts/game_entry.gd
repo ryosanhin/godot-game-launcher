@@ -17,8 +17,14 @@ var _preview_path: String
 ## [param executable_path]: 実行ファイルの絶対パス。[br]
 ## [param icon_path]: アイコンの絶対パス、または空文字列。[br]
 ## [param preview_path]: プレビューの絶対パス、または空文字列。
-func _init(title: String, description: String, version: String,
-		executable_path: String, icon_path: String, preview_path: String) -> void:
+func _init(
+		title: String,
+		description: String,
+		version: String,
+		executable_path: String,
+		icon_path: String,
+		preview_path: String
+) -> void:
 	_title = title
 	_description = description
 	_version = version

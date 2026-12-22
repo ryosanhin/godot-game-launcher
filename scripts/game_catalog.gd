@@ -5,7 +5,12 @@ extends RefCounted
 const CONFIG_NAME := "config.cfg"
 const SECTION := "game"
 const KEYS: Array[String] = [
-	"title", "description", "version", "executable_path", "icon_path", "preview_path",
+	"title",
+	"description",
+	"version",
+	"executable_path",
+	"icon_path",
+	"preview_path",
 ]
 
 
