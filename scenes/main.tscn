@@ -1,3 +1,58 @@
-[gd_scene format=3 uid="uid://dxq5nvqu1r2lh"]
+[gd_scene load_steps=6 format=3]
 
-[node name="Main" type="Node" unique_id=1425111928]
+[ext_resource type="Script" path="res://scenes/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/game_list/game_list.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/game_preview/game_preview.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/game_launcher.gd" id="4"]
+[ext_resource type="Theme" path="res://resources/launcher_theme.tres" id="5"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5")
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.045, 0.06, 0.085, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="GameList" parent="MarginContainer/HBoxContainer" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="GamePreview" parent="MarginContainer/HBoxContainer" instance=ExtResource("3")]
+layout_mode = 2
+
+[node name="GameLauncher" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="Timer" type="Timer" parent="GameLauncher"]
+wait_time = 0.5
+
+[node name="ErrorDialog" type="AcceptDialog" parent="."]
+title = "ゲームの起動に失敗しました"
