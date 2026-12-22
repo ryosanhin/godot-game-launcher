@@ -2,7 +2,7 @@
 
 ## プロジェクト概要
 
-<リポジトリ名>はGodot 4.7とGDScriptで開発する<○○なゲーム、○○なツール等>。
+godot-game-launcherはGodot 4.7とGDScriptで開発するゲームランチャーである。
 
 ## 開発の基本方針
 
