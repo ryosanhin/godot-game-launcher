@@ -33,9 +33,5 @@ third_party/**
 !third_party/freegameui.net/**/*
 
 # 開発用ゲームはインポート・配布・Git管理から除外する
-/games/*
-!/games/.gdignore
-
-# 開発用ゲームはインポート・配布・Git管理から除外する
-/games/*
-!/games/.gdignore
+games/*
+!games/.gdignore
