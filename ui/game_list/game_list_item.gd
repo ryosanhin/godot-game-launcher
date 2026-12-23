@@ -9,7 +9,6 @@ var _game_entry: GameEntry
 
 @onready var _icon: TextureRect = %GameIcon
 @onready var _title: Label = %Title
-@onready var _icon_placeholder: Label = $MarginContainer/HBoxContainer/GameIcon/Placeholder
 
 
 ## ボタンの標準入力を自身のSignalへ接続する。
@@ -30,7 +29,6 @@ func setup(game: GameEntry) -> void:
 		var image := Image.new()
 		if image.load(game.get_icon_path()) == OK:
 			_icon.texture = ImageTexture.create_from_image(image)
-	_icon_placeholder.visible = _icon.texture == null
 
 
 ## この項目のゲームを返す。
