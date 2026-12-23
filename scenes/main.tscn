@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cs4tb41qco7lc"]
+
+[ext_resource type="Script" uid="uid://dn624g8s5teyj" path="res://scenes/main.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://c2um8w013knhy" path="res://ui/game_list/game_list.tscn" id="3_tbgi4"]
+[ext_resource type="Script" uid="uid://jeqoe3u5r5xq" path="res://scripts/game_launcher.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://b2f2ta2oj2ljj" path="res://ui/game_preview/game_preview.tscn" id="4_tefeu"]
+[ext_resource type="Theme" uid="uid://xcj5axsbhf6d" path="res://resources/launcher_theme.tres" id="5"]
+
+[node name="Main" type="Control" unique_id=1090033725 node_paths=PackedStringArray("_game_list", "_preview", "_launcher", "_error_dialog")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5")
+script = ExtResource("1")
+_game_list = NodePath("MarginContainer/HBoxContainer/GameList")
+_preview = NodePath("MarginContainer/HBoxContainer/GamePreview")
+_launcher = NodePath("GameLauncher")
+_error_dialog = NodePath("ErrorDialog")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1212940081]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.045, 0.06, 0.085, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1562515892]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2038220725]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="GameList" parent="MarginContainer/HBoxContainer" unique_id=2052073206 instance=ExtResource("3_tbgi4")]
+layout_mode = 2
+
+[node name="GamePreview" parent="MarginContainer/HBoxContainer" unique_id=1373508350 instance=ExtResource("4_tefeu")]
+layout_mode = 2
+
+[node name="GameLauncher" type="Node" parent="." unique_id=2075503663]
+script = ExtResource("4")
+
+[node name="Timer" type="Timer" parent="GameLauncher" unique_id=152766612]
+wait_time = 0.5
+
+[node name="ErrorDialog" type="AcceptDialog" parent="." unique_id=825486903]
+oversampling_override = 1.0
+title = "ゲームの起動に失敗しました"

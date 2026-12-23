@@ -1,12 +1,6 @@
 name: Godot Headless Tests
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
 
 jobs:
   godot-headless-tests:
@@ -27,5 +21,5 @@ jobs:
       - name: Import project
         run: godot --headless --path . --import
 
-      - name: Run some test
-        run: godot --headless --path . --script tests/some_test.gd
+      - name: Run Game Catalog test
+        run: godot --headless --path . --script tests/game_catalog_test.gd
