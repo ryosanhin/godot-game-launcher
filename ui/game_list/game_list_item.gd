@@ -5,13 +5,10 @@ extends Button
 signal selection_requested(item: GameListItem)
 signal launch_requested(game_entry: GameEntry)
 
-const PLAY_ICON_PATH := "res://third_party/freegameui.net/ic_media_play-in-ring_01.svg"
-
 var _game_entry: GameEntry
 
-@onready var _icon: TextureRect = $MarginContainer/HBoxContainer/GameIcon
-@onready var _title: Label = $MarginContainer/HBoxContainer/Title
-@onready var _play_icon: TextureRect = $MarginContainer/HBoxContainer/PlayIcon
+@onready var _icon: TextureRect = %GameIcon
+@onready var _title: Label = %Title
 @onready var _icon_placeholder: Label = $MarginContainer/HBoxContainer/GameIcon/Placeholder
 
 
@@ -20,10 +17,6 @@ func _ready() -> void:
 	mouse_entered.connect(grab_focus)
 	focus_entered.connect(_request_selection)
 	pressed.connect(_request_launch)
-	if (ResourceLoader.exists(PLAY_ICON_PATH)
-			and (not OS.has_feature("editor") or FileAccess.file_exists(PLAY_ICON_PATH))):
-		_play_icon.texture = load(PLAY_ICON_PATH) as Texture2D
-	_play_icon.get_node("Placeholder").visible = _play_icon.texture == null
 
 
 ## ゲーム情報と外部アイコンを設定する。[br]

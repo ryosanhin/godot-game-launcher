@@ -5,7 +5,7 @@ extends ScrollContainer
 signal game_selected(game: GameEntry)
 signal launch_requested(game: GameEntry)
 
-const ITEM_SCENE: PackedScene = preload("res://scenes/game_list/game_list_item.tscn")
+@export var _game_list_item: PackedScene
 
 var _selected_item: GameListItem
 
@@ -20,7 +20,7 @@ func setup(games: Array[GameEntry]) -> void:
 		_items.remove_child(child)
 		child.queue_free()
 	for game in games:
-		var item := ITEM_SCENE.instantiate() as GameListItem
+		var item := _game_list_item.instantiate() as GameListItem
 		_items.add_child(item)
 		item.setup(game)
 		item.selection_requested.connect(_select_item)

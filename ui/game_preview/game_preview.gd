@@ -4,11 +4,11 @@ extends VBoxContainer
 
 var _displayed_game: GameEntry
 
-@onready var _image: TextureRect = $AspectRatioContainer/PreviewImage
+@onready var _image: TextureRect = %PreviewImage
 @onready var _placeholder: Label = $AspectRatioContainer/PreviewImage/Placeholder
-@onready var _title: Label = $HBoxContainer/Title
-@onready var _version: Label = $HBoxContainer/Version
-@onready var _description: Label = $DescriptionScroll/Description
+@onready var _title: Label = %Title
+@onready var _version: Label = %Version
+@onready var _description: Label = %Description
 
 
 ## 同一ゲームの再読み込みを避けて詳細を切り替える。[br]

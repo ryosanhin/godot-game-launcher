@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bj3jmqpifflcj"]
+
+[ext_resource type="Script" uid="uid://ctvtu3sk7lpbn" path="res://ui/game_list/game_list_item.gd" id="1_nkh3o"]
+[ext_resource type="Texture2D" uid="uid://xkd38pnndrx7" path="res://third_party/freegameui.net/ic_media_play-in-ring_01.svg" id="2_s5viy"]
+
+[node name="GameListItem" type="Button" unique_id=791690159]
+custom_minimum_size = Vector2(0, 92)
+size_flags_horizontal = 3
+toggle_mode = true
+script = ExtResource("1_nkh3o")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1648356434]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=729192261]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="GameIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=924990297]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Placeholder" type="Label" parent="MarginContainer/HBoxContainer/GameIcon" unique_id=1103216757]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer" unique_id=2025319102]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ゲーム"
+autowrap_mode = 2
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="PlayIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1424059903]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_s5viy")
+expand_mode = 1
+stretch_mode = 5

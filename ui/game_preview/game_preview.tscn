@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://b2f2ta2oj2ljj"]
+
+[ext_resource type="Script" uid="uid://desctapib8i7w" path="res://ui/game_preview/game_preview.gd" id="1_uliuc"]
+
+[node name="GamePreview" type="VBoxContainer" unique_id=1373508350]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 7.0
+theme_override_constants/separation = 16
+script = ExtResource("1_uliuc")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=545066215]
+layout_mode = 2
+size_flags_vertical = 3
+ratio = 1.7777778
+
+[node name="PreviewImage" type="TextureRect" parent="AspectRatioContainer" unique_id=129720483]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Placeholder" type="Label" parent="AspectRatioContainer/PreviewImage" unique_id=1311863049]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "プレビュー画像なし"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=584050897]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HBoxContainer" unique_id=2046737473]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+autowrap_mode = 2
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="Version" type="Label" parent="HBoxContainer" unique_id=1832944669]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+autowrap_mode = 2
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="DescriptionScroll" type="ScrollContainer" parent="." unique_id=1926784681]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Description" type="Label" parent="DescriptionScroll" unique_id=787607445]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2

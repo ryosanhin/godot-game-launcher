@@ -5,10 +5,10 @@ const GAMES_DIRECTORY := "games"
 
 var _previous_window_mode: Window.Mode = Window.MODE_WINDOWED
 
-@onready var _game_list: GameList = $MarginContainer/HBoxContainer/GameList
-@onready var _preview: GamePreview = $MarginContainer/HBoxContainer/GamePreview
-@onready var _launcher: GameLauncher = $GameLauncher
-@onready var _error_dialog: AcceptDialog = $ErrorDialog
+@export var _game_list: GameList
+@export var _preview: GamePreview
+@export var _launcher: GameLauncher
+@export var _error_dialog: AcceptDialog
 
 
 ## Signalを接続してから一覧を生成し、先頭ゲームを表示する。
