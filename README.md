@@ -62,7 +62,7 @@ version="0.0.1"
 
 パスは`config.cfg`のあるディレクトリからの相対パスとする。サブディレクトリは`bin/game.exe`のように`/`で区切る。絶対パスや、ゲームディレクトリの外へ出る指定は使用できない。リンク・ジャンクションを使わず通常のディレクトリへ配置する。
 
-必須項目や型、パスに不備があるゲームはログへ理由を出して一覧から除外する。他のゲームは引き続き表示する。画像だけが未指定・不存在・読み込み失敗の場合は代替表示で利用できる。
+必須項目や型、パスに不備があるゲームはログへ理由を出して一覧から除外する。他のゲームは引き続き表示する。画像だけが未指定・不存在・読み込み失敗の場合も利用できる。一覧アイコンは空欄、プレビューは「プレビュー画像なし」と表示し、どちらも画像領域のサイズを維持する。
 
 ## 操作
 
@@ -113,5 +113,5 @@ UI、Windowsでの実ゲーム起動、最小化・復元、全画面、作業�
 
 - `third_party/freegameui.net/` directory are from [Free Game UI Assets](https://freegameui.net/), released under [CC0 1.0 Universal](https://freegameui.net/license/).
 
-再生アイコンは`third_party/freegameui.net/ic_media_play-in-ring_01.svg`を使用する。素材本体を含めず`.import`だけを管理する環境では、既存の素材管理方針に従ってローカルに補う。本体がない検証環境では再生記号を代替表示し、既存の`.import`は削除しない。
+再生アイコンは`third_party/freegameui.net/ic_media_play-in-ring_01.svg`を`GameListItem`シーンの`PlayIcon.texture`に直接設定する。実行時の読み込みや再生記号への代替表示は行わない。素材本体を含めず`.import`だけを管理する環境では、シーンの読み込み・実行前に既存の素材管理方針に従ってローカルに補う。既存の`.import`は削除しない。
 
