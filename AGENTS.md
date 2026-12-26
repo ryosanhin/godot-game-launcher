@@ -2,7 +2,7 @@
 
 ## プロジェクト概要
 
-godot-game-launcherはGodot 4.7.xとGDScriptで開発するWindows向けゲームランチャーである。
+godot-game-launcherはGodot 4.8.xとGDScriptで開発するWindows向けゲームランチャーである。
 実行ファイルと同じ階層のgames/直下からゲームを検出し、ホバーで詳細表示、クリックで起動する。
 基準解像度は1280×720、レンダラーはCompatibilityとする。
 

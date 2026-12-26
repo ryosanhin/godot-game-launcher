@@ -6,7 +6,7 @@
 ## 対応環境
 
 - 対象OS: Windows
-- 開発: Godot 4.7.x / GDScript
+- 開発: Godot 4.8.x / GDScript
 - 描画: Compatibility
 - 基準画面: 1280×720、サイズ変更対応（最小800×450）
 
@@ -78,7 +78,7 @@ version="0.0.1"
 
 ## 開発環境での実行
 
-1. Godot 4.7.xで`project.godot`を開く。
+1. Godotで`project.godot`を開く。
 2. プロジェクト直下の`games/`へ実際のゲームと設定を配置する。
 3. プロジェクトを実行する（F6でなくF5、メインシーンは`scenes/main.tscn`）。
 
