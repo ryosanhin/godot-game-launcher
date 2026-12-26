@@ -6,7 +6,7 @@
 ## 対応環境
 
 - 対象OS: Windows
-- 開発: Godot 4.7.x / GDScript
+- 開発: Godot 4.8.x / GDScript
 - 描画: Compatibility
 - 基準画面: 1280×720、サイズ変更対応（最小800×450）
 
